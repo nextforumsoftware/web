@@ -130,6 +130,12 @@ const hoverTimeout = ref<ReturnType<typeof setTimeout> | null>(null)
 const menuItems = [
   { icon: 'home', label: 'Home', route: 'home', path: '/app/home' },
   {
+    icon: 'support_agent',
+    label: 'Atendimentos',
+    route: 'atendimentos-funil',
+    path: '/app/atendimentos',
+  },
+  {
     icon: 'group',
     label: 'Clientes',
     route: 'clientes',

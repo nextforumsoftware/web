@@ -105,6 +105,27 @@ const router = createRouter({
           ],
         },
         {
+          path: 'atendimentos',
+          component: () => import('@/layouts/ModuloAtendimentos.vue'),
+          meta: { requiresAuth: true, modulo: true },
+          children: [
+            {
+              path: '',
+              name: 'atendimentos-funil',
+              component: () =>
+                import('@/pages/atendimentos/FunilAtendimentosPage.vue'),
+              meta: { requiresAuth: true },
+            },
+            {
+              path: 'indicadores',
+              name: 'atendimentos-indicadores',
+              component: () =>
+                import('@/pages/atendimentos/IndicadoresAtendimentosPage.vue'),
+              meta: { requiresAuth: true },
+            },
+          ],
+        },
+        {
           path: 'clientes',
           name: 'clientes',
           component: () => import('@/pages/clientes/ClientesPage.vue'),
