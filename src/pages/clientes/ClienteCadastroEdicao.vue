@@ -31,16 +31,7 @@
           />
         </div>
 
-        <div class="col-4">
-          <InputTextComponent
-            v-model="formData.telefone"
-            label="Telefone"
-            dense
-            outlined
-          />
-        </div>
-
-        <div class="col-4">
+        <div class="col-3">
           <SelectComponent
             v-model="formData.tipoCliente"
             label="Tipo Cliente"
@@ -51,7 +42,27 @@
           />
         </div>
 
-        <div class="col-4">
+        <div class="col-3">
+          <InputTextComponent
+            v-model="formData.cpfCnpj"
+            :label="documentoLabel"
+            :mask="documentoMask"
+            dense
+            outlined
+            :rules="[validarDocumento]"
+          />
+        </div>
+
+        <div class="col-3">
+          <InputTextComponent
+            v-model="formData.telefone"
+            label="Telefone"
+            dense
+            outlined
+          />
+        </div>
+
+        <div class="col-3">
           <SelectComponent
             v-model="formData.status"
             label="Status"
@@ -97,7 +108,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { QForm, QStepper } from 'quasar';
 import { useNotification } from '@/composables/useNotification';
@@ -105,6 +116,7 @@ import InputTextComponent from '@/components/InputTextComponent.vue';
 import SelectComponent from '@/components/SelectComponent.vue';
 import { useClienteService } from '@/services';
 import { getApiErrorMessage } from '@/utils/apiError';
+import { TipoClienteEnum } from '@/types/clientes/TipoClienteEnum';
 
 const route = useRoute()
 const clienteService = useClienteService()
@@ -124,10 +136,25 @@ const formData = ref({
   nome: '',
   email: '',
   telefone: '',
-  tipoCliente: null,
+  cpfCnpj: '',
+  tipoCliente: null as TipoClienteEnum | null,
   status: true,
   observacoes: ''
 })
+
+const isPessoaJuridica = computed(
+  () => formData.value.tipoCliente === TipoClienteEnum.PESSOA_JURIDICA,
+)
+const documentoLabel = computed(() => (isPessoaJuridica.value ? 'CNPJ' : 'CPF'))
+const documentoMask = computed(() =>
+  isPessoaJuridica.value ? '##.###.###/####-##' : '###.###.###-##',
+)
+
+function validarDocumento(val: string | null): boolean | string {
+  const digitos = (val ?? '').replace(/\D/g, '')
+  const tamanho = isPessoaJuridica.value ? 14 : 11
+  return digitos.length === 0 || digitos.length === tamanho || `${documentoLabel.value} incompleto`
+}
 
 
 const status = [

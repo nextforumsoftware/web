@@ -5,6 +5,7 @@ export interface Cliente {
   nome: string,
   email?: string,
   telefone?: string,
+  cpfCnpj?: string | null,
   tipoCliente: TipoClienteEnum,
   status: boolean,
   observacoes?: string,
