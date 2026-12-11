@@ -204,5 +204,5 @@ export interface DashboardFinanceiro {
   emAtraso: number
   quantidadeEmAtraso: number
   aVencer30Dias: number
-  recebidoNoMes: number
+  recebidoMes: number
 }

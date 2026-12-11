@@ -308,7 +308,7 @@ const dashboard = ref<DashboardFinanceiro>({
   emAtraso: 0,
   quantidadeEmAtraso: 0,
   aVencer30Dias: 0,
-  recebidoNoMes: 0,
+  recebidoMes: 0,
 })
 
 const isLoading = ref(true)
@@ -359,7 +359,7 @@ const cards = computed(() => [
   },
   {
     label: 'Recebido no mês',
-    valor: formatarMoeda(dashboard.value.recebidoNoMes),
+    valor: formatarMoeda(dashboard.value.recebidoMes),
     color: 'green-1',
     textColor: 'positive',
     icon: 'savings',
